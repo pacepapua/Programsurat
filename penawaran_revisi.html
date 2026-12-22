@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generator Surat Penawaran</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#eef2f7;
+    font-family:Arial,sans-serif;
+    color:#222
+}
+
+.app{
+    max-width:1200px;
+    margin:auto;
+    padding:10px
+}
+
+.layout{
+    display:grid;
+    grid-template-columns:330px 1fr;
+    gap:12px
+}
+
+/* PANEL */
+.panel{
+    background:#fff;
+    border-radius:8px;
+    overflow:hidden;
+    border:1px solid #ddd
+}
+
+.head{
+    background:#064bb5;
+    color:#fff;
+    padding:15px;
+    font-size:18px;
+    font-weight:bold
+}
+
+.head small{
+    display:block;
+    font-size:11px;
+    margin-top:4px
+}
+
+.section{
+    padding:12px;
+    border-bottom:1px solid #ddd
+}
+
+.section h3{
+    color:#064bb5;
+    font-size:12px;
+    margin:0 0 10px
+}
+
+label{
+    display:block;
+    font-size:10px;
+    font-weight:bold;
+    margin:7px 0 4px
+}
+
+input,textarea{
+    width:100%;
+    padding:8px;
+    border:1px solid #ccd4df;
+    border-radius:5px;
+    font-size:11px
+}
+
+textarea{
+    min-height:65px;
+    resize:vertical
+}
+
+.row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px
+}
+
+button{
+    border:0;
+    border-radius:5px;
+    padding:9px 12px;
+    font-weight:bold;
+    cursor:pointer
+}
+
+.blue{background:#0757b8;color:#fff}
+.green{background:#0aa64b;color:#fff}
+.red{background:#ffe9e9;color:#c00}
+
+/* PRODUK */
+.product{
+    border:1px solid #ddd;
+    padding:7px;
+    margin-bottom:7px;
+    border-radius:5px
+}
+
+.product input,
+.product textarea{
+    font-family:Arial,sans-serif;
+    font-size:10px;
+    padding:6px
+}
+
+.product textarea.name{
+    width:100%;
+    min-height:38px;
+    height:38px;
+    resize:vertical;
+    line-height:1.35;
+}
+
+.product-grid{
+    display:grid;
+    grid-template-columns:25px 1fr 45px 55px 70px 25px;
+    gap:4px;
+    align-items:center
+}
+
+.product-photo{
+    margin-top:5px;
+    display:flex;
+    gap:5px;
+    align-items:center
+}
+
+.thumb{
+    width:45px;
+    height:45px;
+    object-fit:contain;
+    border:1px solid #ddd
+}
+
+.actions{
+    display:flex;
+    gap:8px
+}
+
+.actions button{
+    flex:1
+}
+
+/* PREVIEW */
+.preview{
+    background:#ddd;
+    padding:10px;
+    overflow:auto
+}
+
+.paper{
+    width:210mm;
+    min-height:297mm;
+    margin:auto;
+    background:white;
+    padding:16mm 15mm;
+    box-shadow:0 2px 10px #0002;
+    font-family:"Times New Roman",serif;
+    font-size:11pt
+}
+
+.header{
+    display:flex;
+    gap:18px;
+    border-bottom:2px solid #222;
+    padding-bottom:15px
+}
+
+.logo{
+    width:105px;
+    height:92px;
+    flex:0 0 105px;
+    display:flex;
+    justify-content:center;
+    align-items:center
+}
+
+.logo img{
+    max-width:100%;
+    max-height:100%;
+    width:100%;
+    object-fit:contain
+}
+
+.logo-default{
+    width:55px;
+    height:55px;
+    border:5px solid #0757b8;
+    color:#0757b8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font:bold 32px Arial
+}
+
+.company{
+    flex:1;
+    text-align:center;
+    align-self:center;
+    min-width:0
+}
+
+.company h1{
+    font-size:17px;
+    margin:0 0 2px
+}
+
+.company p{
+    margin:2px 0;
+    font-size:10.5pt;
+    white-space:pre-line
+}
+
+.company-contact{
+    display:flex;
+    justify-content:center;
+    align-items:baseline;
+    flex-wrap:wrap;
+    column-gap:9px;
+    row-gap:0;
+    margin-top:1px;
+    font-size:10.5pt
+}
+
+.company-contact p{
+    display:inline;
+    margin:0
+}
+
+.company-contact span{
+    color:#222
+}
+
+.company-contact #pEmail{
+    color:#356b97
+}
+
+.info{
+    margin-top:25px;
+    display:grid;
+    grid-template-columns:55px 15px minmax(0,1fr) max-content;
+    line-height:1.9
+}
+
+.info .date{
+    text-align:right;
+    white-space:nowrap;
+}
+
+.content{
+    margin-top:15px;
+    line-height:1.5
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:12px;
+    font-size:10pt
+}
+
+th,td{
+    border:1px solid #222;
+    padding:5px;
+    vertical-align:top
+}
+
+th{
+    text-align:center;
+    font-weight:bold
+}
+
+td.center{
+    text-align:center
+}
+
+td.price{
+    text-align:right;
+    font-weight:bold
+}
+
+.product-img{
+    width:95px;
+    height:95px;
+    max-width:100%;
+    object-fit:contain;
+    margin-top:6px
+}
+
+#pProducts{
+    font-family:Arial,sans-serif;
+    font-size:9.5pt
+}
+
+#pProducts td{
+    font-family:Arial,sans-serif
+}
+
+.closing-block{
+    break-inside:avoid;
+    page-break-inside:avoid;
+    -webkit-column-break-inside:avoid
+}
+
+.notes, .closing, .signature{
+    break-inside:avoid;
+    page-break-inside:avoid
+}
+
+#pProducts tr{
+    break-inside:avoid;
+    page-break-inside:avoid
+}
+
+.notes{
+    margin-top:25px;
+    line-height:1.5
+}
+
+
+.notes ul{
+    margin-top:7px;
+    padding-left:18px
+}
+
+.closing{
+    margin-top:25px;
+    line-height:1.5
+}
+
+.signature{
+    width:180px;
+    margin-left:auto;
+    text-align:center;
+    margin-top:18px
+}
+
+.sign-space{
+    height:65px
+}
+
+/* HP */
+@media(max-width:800px){
+
+    .layout{
+        display:block
+    }
+
+    .preview{
+        margin-top:10px
+    }
+
+    .paper{
+        transform-origin:top left;
+    }
+}
+
+/* CETAK */
+@media print{
+
+    body{
+        background:white
+    }
+
+    .panel{
+        display:none
+    }
+
+    .preview{
+        padding:0;
+        background:white
+    }
+
+    .paper{
+        box-shadow:none;
+        margin:0;
+        width:210mm;
+        min-height:297mm
+    }
+
+    @page{
+        size:A4;
+        margin:0
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="layout">
+
+<!-- ================= INPUT ================= -->
+
+<div class="panel">
+
+<div class="head">
+    GENERATOR SURAT PENAWARAN
+    <small>Buat surat penawaran harga otomatis</small>
+</div>
+
+<!-- PERUSAHAAN -->
+<div class="section">
+
+<h3>1. DATA PERUSAHAAN</h3>
+
+<label>Logo</label>
+<input type="file" id="logo" accept="image/*">
+
+<label>Nama Perusahaan</label>
+<input id="company" value="PT. BERKAH MANDIRI BERSAUDARA" placeholder="Masukkan nama perusahaan">
+
+<label>Alamat</label>
+<textarea id="address" placeholder="Masukkan alamat perusahaan">Jl.Puri Cikarang Hijau Blok E5 No.18, Karang Asih
+Cikarang Utara - Bekasi 17534</textarea>
+
+<label>Telepon</label>
+<input id="phone" value="089673714935" placeholder="Masukkan nomor telepon">
+
+<label>Email</label>
+<input id="email" value="pt.berkahmandiribersaudara@gmail.com" placeholder="Masukkan alamat email">
+
+</div>
+
+<!-- TUJUAN -->
+<div class="section">
+
+<h3>2. TUJUAN SURAT</h3>
+
+<label>Attn / Nama PIC</label>
+<input id="attn" placeholder="Masukkan nama PIC / UP">
+
+<label>Nama Perusahaan</label>
+<input id="up" placeholder="Masukkan nama perusahaan tujuan">
+
+<div class="row">
+
+<div>
+<label>Tanggal</label>
+<input id="date" type="date">
+</div>
+
+<div>
+<label>Hal</label>
+<input id="subject" placeholder="Masukkan hal surat">
+</div>
+
+</div>
+
+</div>
+
+<!-- ISI -->
+<div class="section">
+
+<h3>3. ISI SURAT</h3>
+
+<label>Pembuka</label>
+<textarea id="opening" placeholder="Masukkan isi pembuka surat">Dengan Hormat,
+Bersama ini kami dari PT. BERKAH MANDIRI BERSAUDARA, ingin menawarkan produk kami yaitu sebagai berikut :</textarea>
+
+</div>
+
+<!-- PRODUK -->
+<div class="section">
+
+<h3>4. DAFTAR PRODUK</h3>
+
+<div id="products"></div>
+
+<button class="blue" onclick="addProduct()">
++ Tambah Produk
+</button>
+
+</div>
+
+<!-- KETERANGAN -->
+<div class="section">
+
+<h3>5. KETERANGAN</h3>
+
+<textarea id="notes" placeholder="Masukkan keterangan pembayaran atau catatan lainnya">Pembayaran 50% DP, sisa 50% setelah Barang diterima &amp; Invoice terbit
+Harga diatas tidak dikenakan PPN (Non PKP)
+Transaksi pembayaran hanya melalui transfer Bank BCA 343.2608.449 a/n BERKAH MANDIRI BERSAUDARA
+Tidak menerima pembayaran uang tunai &amp; cek
+Bukti transfer di Email ke: pt.berkahmandiribersaudara@gmail.com</textarea>
+
+<label>Penutup</label>
+<textarea id="closing" placeholder="Masukkan kalimat penutup">Demikian surat penawaran dari kami, apabila ada permintaan harga dari Bapak/Ibu, silahkan ajukan ke Sales kami. Semoga bisa terjalin kerjasama yang baik.
+Atas perhatiannya, kami ucapkan terimakasih.</textarea>
+
+<label>Nama Sales</label>
+<input id="sales" placeholder="Masukkan nama sales">
+
+<label>Jabatan</label>
+<input id="position" placeholder="Masukkan jabatan">
+
+</div>
+
+<!-- BUTTON -->
+<div class="section">
+
+<div class="actions">
+
+<button class="blue" onclick="saveData()">
+Simpan
+</button>
+
+<button class="green" onclick="window.print()">
+Cetak / PDF
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ================= PREVIEW ================= -->
+
+<div class="preview">
+
+<div class="paper">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<div class="logo" id="previewLogo">
+
+<div class="logo-default">B</div>
+
+</div>
+
+<div class="company">
+
+<h1 id="pCompany"></h1>
+
+<p id="pAddress"></p>
+
+<div class="company-contact">
+    <p>Tlp. <span id="pPhone"></span></p>
+    <p>Email: <span id="pEmail"></span></p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- INFORMASI -->
+
+<div class="info">
+
+<div>Attn</div>
+<div>:</div>
+<div>
+<b id="pAttn"></b>
+<br>
+<b id="pUp"></b>
+</div>
+<div class="date" id="pDate"></div>
+
+<div>HAL</div>
+<div>:</div>
+<div>
+<b><u id="pSubject"></u></b>
+</div>
+<div></div>
+
+</div>
+
+
+<!-- PEMBUKA -->
+
+<div class="content" id="pOpening"></div>
+
+
+<!-- TABEL -->
+
+<table>
+
+<thead>
+
+<tr>
+<th>NAMA BARANG</th>
+<th>QUANTITY</th>
+<th>SATUAN</th>
+<th>HARGA SATUAN</th>
+<th>TOTAL HARGA</th>
+</tr>
+
+</thead>
+
+<tbody id="pProducts"></tbody>
+
+</table>
+
+
+<!-- KETERANGAN, PENUTUP, DAN TANDA TANGAN: SATU BLOK UTUH -->
+<div class="closing-block">
+
+    <div class="notes">
+        <b>KETERANGAN :</b>
+        <ul id="pNotes"></ul>
+    </div>
+
+    <!-- PENUTUP -->
+    <div class="closing" id="pClosing"></div>
+
+    <!-- TANDA TANGAN -->
+    <div class="signature">
+        Hormat kami,
+        <div class="sign-space"></div>
+        <b id="pSales"></b>
+        <div id="pPosition"></div>
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+/* =========================
+   FUNGSI DASAR
+========================= */
+
+const $=id=>document.getElementById(id);
+
+function rupiah(n){
+    return "RP. "+
+    Number(n||0).toLocaleString("id-ID");
+}
+
+function esc(s){
+    return String(s)
+    .replace(/&/g,"&amp;")
+    .replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;");
+}
+
+
+/* =========================
+   PRODUK
+========================= */
+
+function addProduct(
+    name="",
+    qty="",
+    unit="",
+    price="",
+    image=""
+){
+
+    let box=document.createElement("div");
+
+    box.className="product";
+
+    box.dataset.image=image;
+
+    box.innerHTML=`
+
+    <div class="product-grid">
+
+        <span class="number"></span>
+
+        <textarea class="name"
+        rows="2"
+        placeholder="Nama barang / keterangan produk">${esc(name)}</textarea>
+
+        <input class="qty"
+        type="number"
+        placeholder="Qty"
+        value="${qty}">
+
+        <input class="unit"
+        placeholder="Satuan"
+        value="${esc(unit)}">
+
+        <input class="price"
+        type="number"
+        placeholder="Harga"
+        value="${price}">
+
+        <button class="red remove">
+        ×
+        </button>
+
+    </div>
+
+    <div class="product-photo">
+
+        ${
+            image
+            ? `<img class="thumb" src="${image}">`
+            : ""
+        }
+
+        <button class="blue photoBtn">
+        Foto
+        </button>
+
+        <input class="photoInput"
+        type="file"
+        accept="image/*"
+        hidden>
+
+    </div>
+    `;
+
+
+    /* HAPUS */
+
+    box.querySelector(".remove")
+    .onclick=()=>{
+        box.remove();
+        update();
+    };
+
+
+    /* FOTO */
+
+    let photoBtn=
+    box.querySelector(".photoBtn");
+
+    let photoInput=
+    box.querySelector(".photoInput");
+
+
+    photoBtn.onclick=()=>{
+        photoInput.click();
+    };
+
+
+    photoInput.onchange=e=>{
+
+        let file=e.target.files[0];
+
+        if(!file)return;
+
+        let reader=new FileReader();
+
+        reader.onload=()=>{
+
+            box.dataset.image=
+            reader.result;
+
+            let old=
+            box.querySelector(".thumb");
+
+            if(old){
+                old.src=reader.result;
+            }else{
+
+                let img=
+                document.createElement("img");
+
+                img.className="thumb";
+                img.src=reader.result;
+
+                box.querySelector(
+                    ".product-photo"
+                ).prepend(img);
+
+            }
+
+            update();
+        };
+
+        reader.readAsDataURL(file);
+
+    };
+
+
+    /* INPUT */
+
+    // Semua kolom produk, termasuk textarea nama/keterangan,
+    // memperbarui preview secara langsung saat pengguna mengetik.
+    box.querySelectorAll(
+        "input:not(.photoInput), textarea"
+    ).forEach(x=>{
+        x.addEventListener("input", update);
+    });
+
+
+    $("products").appendChild(box);
+
+    update();
+}
+
+
+/* =========================
+   UPDATE
+========================= */
+
+function update(){
+
+    $("pCompany").textContent=
+    $("company").value;
+
+    $("pAddress").textContent=
+    $("address").value;
+
+    $("pPhone").textContent=
+    $("phone").value;
+
+    $("pEmail").textContent=
+    $("email").value;
+
+    $("pAttn").textContent=
+    $("attn").value;
+
+    $("pUp").textContent=
+    $("up").value;
+
+    $("pSubject").textContent=
+    $("subject").value;
+
+
+    /* TANGGAL */
+
+    if($("date").value){
+
+        let d=new Date(
+            $("date").value+"T00:00:00"
+        );
+
+        $("pDate").textContent=
+        d.toLocaleDateString(
+            "id-ID",
+            {
+                day:"2-digit",
+                month:"long",
+                year:"numeric"
+            }
+        );
+
+    } else {
+        $("pDate").textContent="";
+    }
+
+
+    /* PEMBUKA */
+
+    $("pOpening").innerHTML=
+    esc($("opening").value)
+    .replace(/\n/g,"<br>");
+
+
+    /* PENUTUP */
+
+    $("pClosing").innerHTML=
+    esc($("closing").value)
+    .replace(/\n/g,"<br>");
+
+
+    /* CATATAN */
+
+    let notes=
+    $("notes").value
+    .split("\n")
+    .filter(x=>x.trim());
+
+    $("pNotes").innerHTML=
+    notes.map((x,i)=>{
+        // Tebalkan keterangan pembayaran dan informasi rekening bank.
+        const emphasize = (i === 0 || /transfer\s+Bank|no\s*rekening|rekening/i.test(x));
+        return "<li>" + (emphasize ? "<b>"+esc(x)+"</b>" : esc(x)) + "</li>";
+    }).join("");
+
+
+    /* SALES */
+
+    $("pSales").textContent=
+    $("sales").value;
+
+    $("pPosition").textContent=
+    $("position").value;
+
+
+    /* PRODUK */
+
+    let html="";
+
+    document.querySelectorAll(".product")
+    .forEach((p,i)=>{
+
+        let name=
+        p.querySelector(".name").value;
+
+        let qty=
+        Number(p.querySelector(".qty").value)||0;
+
+        let unit=
+        p.querySelector(".unit").value;
+
+        let price=
+        Number(p.querySelector(".price").value)||0;
+
+        let total=qty*price;
+
+        let img=
+        p.dataset.image||"";
+
+
+        p.querySelector(".number")
+        .textContent=i+1;
+
+
+        html+=`
+
+        <tr>
+
+        <td>
+        <b>${esc(name).replace(/\n/g,"<br>")}</b>
+        ${
+            img
+            ? `<br><img class="product-img" src="${img}">`
+            : ""
+        }
+        </td>
+
+        <td class="center">
+        ${p.querySelector(".qty").value ? qty : ""}
+        </td>
+
+        <td class="center">
+        ${esc(unit)}
+        </td>
+
+        <td class="price">
+        ${p.querySelector(".price").value ? rupiah(price) : ""}
+        </td>
+
+        <td class="price">
+        ${p.querySelector(".qty").value && p.querySelector(".price").value ? rupiah(total) : ""}
+        </td>
+
+        </tr>
+
+        `;
+
+    });
+
+
+    if(!html){
+
+        html=`
+        <tr>
+        <td colspan="5"
+        style="text-align:center">
+        Belum ada produk
+        </td>
+        </tr>
+        `;
+
+    }
+
+    $("pProducts").innerHTML=html;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+$("logo").onchange=e=>{
+
+    let file=e.target.files[0];
+
+    if(!file)return;
+
+    let reader=new FileReader();
+
+    reader.onload=()=>{
+
+        localStorage.logoSPH=
+        reader.result;
+
+        $("previewLogo").innerHTML=
+        `<img src="${reader.result}">`;
+
+    };
+
+    reader.readAsDataURL(file);
+};
+
+
+/* =========================
+   SIMPAN
+========================= */
+
+function saveData(){
+
+    let data={};
+
+    [
+        "company",
+        "address",
+        "phone",
+        "email",
+        "attn",
+        "up",
+        "date",
+        "subject",
+        "opening",
+        "notes",
+        "closing",
+        "sales",
+        "position"
+    ].forEach(id=>{
+        data[id]=$(id).value;
+    });
+
+
+    data.products=[];
+
+    document.querySelectorAll(".product")
+    .forEach(p=>{
+
+        data.products.push({
+
+            name:p.querySelector(".name").value,
+            qty:p.querySelector(".qty").value,
+            unit:p.querySelector(".unit").value,
+            price:p.querySelector(".price").value,
+            image:p.dataset.image||""
+
+        });
+
+    });
+
+
+    localStorage.sphData=
+    JSON.stringify(data);
+
+    alert("Data berhasil disimpan.");
+}
+
+
+/* =========================
+   LOAD
+========================= */
+
+function loadData(){
+
+    let data=
+    localStorage.sphData;
+
+    if(data){
+
+        data=JSON.parse(data);
+
+        Object.keys(data)
+        .forEach(key=>{
+
+            if(
+                key!=="products" &&
+                $(key)
+            ){
+                $(key).value=data[key];
+            }
+
+        });
+
+
+        if(data.products){
+
+            data.products.forEach(p=>{
+                addProduct(
+                    p.name,
+                    p.qty,
+                    p.unit,
+                    p.price,
+                    p.image
+                );
+            });
+
+        }
+
+    }
+
+
+    if(localStorage.logoSPH){
+
+        $("previewLogo").innerHTML=
+        `<img src="${localStorage.logoSPH}">`;
+
+    }
+
+    update();
+}
+
+
+/* =========================
+   INPUT OTOMATIS
+========================= */
+
+[
+    "company",
+    "address",
+    "phone",
+    "email",
+    "attn",
+    "up",
+    "date",
+    "subject",
+    "opening",
+    "notes",
+    "closing",
+    "sales",
+    "position"
+]
+.forEach(id=>{
+    $(id).oninput=update;
+});
+
+
+loadData();
+
+// Isi awal: hanya Attn, UP/PIC, tanggal, dan data produk yang dibiarkan kosong.
+update();
+</script>
+
+</body>
+</html>
